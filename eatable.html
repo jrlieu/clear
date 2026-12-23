@@ -58,16 +58,8 @@
       transition: all 0.15s ease;
       opacity: 0.85;
     }
-
-    .upload-btn:hover {
-      background: #f7ddc0;
-      border-color: #c9a67f;
-      opacity: 1;
-    }
-
-    .upload-btn input[type="file"] {
-      display: none;
-    }
+    .upload-btn:hover { background: #f7ddc0; border-color: #c9a67f; opacity: 1; }
+    .upload-btn input[type="file"] { display: none; }
 
     .toolbar-right {
       display: flex;
@@ -151,33 +143,12 @@
       transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
       pointer-events: none;
     }
-    .pos-readout.visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-    .pos-readout .row {
-      display: flex;
-      justify-content: space-between;
-      gap: 14px;
-      white-space: nowrap;
-    }
+    .pos-readout.visible { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
+    .pos-readout .row { display: flex; justify-content: space-between; gap: 14px; white-space: nowrap; }
     .pos-readout .label { color: #8a6a4b; font-weight: 600; }
     .pos-readout .val { color: #3d2a18; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
-    .pos-readout .hint {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed #e5cdb6;
-      color: #b59b83;
-      font-size: 0.68rem;
-      text-align: center;
-      font-family: system-ui, sans-serif;
-      letter-spacing: 0.2px;
-    }
-    @media (max-width: 520px) {
-      .pos-readout { font-size: 0.7rem; padding: 8px 12px; }
-    }
+    .pos-readout .hint { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #e5cdb6; color: #b59b83; font-size: 0.68rem; text-align: center; font-family: system-ui, sans-serif; letter-spacing: 0.2px; }
+    @media (max-width: 520px) { .pos-readout { font-size: 0.7rem; padding: 8px 12px; } }
 
     /* ---------- STAGE ---------- */
     .stage {
@@ -310,6 +281,129 @@
     }
 
     /* =========================================================
+       SIP (hover) + BURP (unhover after 0.5s)
+       ========================================================= */
+    .eggy.sipping {
+      animation: sipBody 0.42s ease-in-out infinite;
+    }
+    @keyframes sipBody {
+      0%   { transform: translateY(0) scale(1, 1) rotate(0deg); }
+      50%  { transform: translateY(2px) scale(1.015, 0.99) rotate(0.6deg); }
+      100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+    }
+    .eggy.sipping .mouth {
+      animation: sipMouth 0.36s ease-in-out infinite;
+      width: 8%;
+      height: 8%;
+      border-radius: 50%;
+      border: 3px solid #6b4526;
+      border-bottom-width: 3px;
+      background: #2b1a0d;
+      overflow: hidden;
+    }
+    @keyframes sipMouth {
+      0%   { transform: translateX(-50%) rotate(-4deg) scale(0.92); }
+      50%  { transform: translateX(-50%) rotate(-4deg) scale(1.1); }
+      100% { transform: translateX(-50%) rotate(-4deg) scale(0.92); }
+    }
+    .eggy.sipping .mouth::before,
+    .eggy.sipping .mouth::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #bfe8ff 60%, #6cb8e8 100%);
+      box-shadow: 0 0 6px rgba(140, 210, 255, 0.9);
+      opacity: 0.95;
+      animation: fizzBubble 0.9s linear infinite;
+    }
+    .eggy.sipping .mouth::before {
+      width: 34%;
+      height: 34%;
+      left: 12%;
+      top: 40%;
+      animation-delay: 0s;
+    }
+    .eggy.sipping .mouth::after {
+      width: 28%;
+      height: 28%;
+      left: 52%;
+      top: 18%;
+      animation-delay: 0.45s;
+    }
+    @keyframes fizzBubble {
+      0%   { transform: translateY(60%) scale(0.4); opacity: 0; }
+      30%  { transform: translateY(0%) scale(1); opacity: 1; }
+      70%  { transform: translateY(-40%) scale(0.9); opacity: 1; }
+      100% { transform: translateY(-140%) scale(0.4); opacity: 0; }
+    }
+    .eggy.sipping .cheek {
+      animation: cheekSip 0.36s ease-in-out infinite;
+    }
+    @keyframes cheekSip {
+      0%   { transform: scale(0.9); opacity: 0.75; }
+      50%  { transform: scale(1.05); opacity: 0.95; }
+      100% { transform: scale(0.9); opacity: 0.75; }
+    }
+
+    .eggy.burping {
+      animation: burpBody 0.55s cubic-bezier(.2,.8,.3,1) forwards;
+    }
+    @keyframes burpBody {
+      0%   { transform: scale(1, 1) translateY(0); }
+      18%  { transform: scale(1.07, 1.12) translateY(-6px); }
+      45%  { transform: scale(1.04, 1.06) translateY(-3px); }
+      70%  { transform: scale(1.01, 1.01) translateY(0); }
+      100% { transform: scale(1, 1) translateY(0); }
+    }
+    .eggy.burping .mouth {
+      height: 16%;
+      width: 22%;
+      border-radius: 45% 45% 55% 55% / 40% 40% 60% 60%;
+      background: #3a2410;
+      border-bottom-width: 8px;
+      animation: burpMouth 0.55s ease-out forwards;
+    }
+    @keyframes burpMouth {
+      0%   { transform: translateX(-50%) rotate(-4deg) scale(1); }
+      20%  { transform: translateX(-50%) rotate(-4deg) scale(1.3); }
+      60%  { transform: translateX(-50%) rotate(-4deg) scale(1.15); }
+      100% { transform: translateX(-50%) rotate(-4deg) scale(1); }
+    }
+
+    .burp-cloud {
+      position: absolute;
+      pointer-events: none;
+      z-index: 220;
+      transform: translate(-50%, -50%);
+      animation: burpRise 1.3s ease-out forwards;
+    }
+    .burp-cloud .puff {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(230, 230, 200, 0.95) 0%, rgba(200, 200, 170, 0.55) 50%, transparent 78%);
+      border-radius: 50%;
+      filter: blur(1px);
+    }
+    .burp-cloud .word {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(-6deg);
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', cursive;
+      font-weight: 900;
+      color: #4e3616;
+      text-shadow: 0 1px 0 #fff8e0, 0 2px 4px rgba(0,0,0,0.35);
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+    @keyframes burpRise {
+      0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+      15%  { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-4deg); }
+      60%  { opacity: 0.9; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--bx, 30px)), calc(-50% - 140px)) scale(1.35) rotate(8deg); }
+    }
+
+    /* =========================================================
        EXPLOSION
        ========================================================= */
     .eggy.exploding {
@@ -433,17 +527,8 @@
       border: 2px solid #6a4a2a;
       overflow: hidden;
     }
-    .eye.left-eye {
-      width: 17%;
-      aspect-ratio: 1 / 1.05;
-      transform: rotate(-8deg);
-    }
-    .eye.right-eye {
-      width: 11%;
-      aspect-ratio: 1 / 1.1;
-      transform: rotate(10deg);
-      margin-top: 3%;
-    }
+    .eye.left-eye { width: 17%; aspect-ratio: 1 / 1.05; transform: rotate(-8deg); }
+    .eye.right-eye { width: 11%; aspect-ratio: 1 / 1.1; transform: rotate(10deg); margin-top: 3%; }
     .eye.left-eye::before {
       content: '';
       position: absolute;
@@ -707,7 +792,7 @@
       50% { opacity: 0.9; transform: scale(1.15); }
     }
 
-    /* ---------- FOOD TABLE (width now up to 100%) ---------- */
+    /* ---------- FOOD TABLE ---------- */
     .table-zone {
       position: absolute;
       left: var(--table-x, 55%);
@@ -896,6 +981,9 @@
     .floating-food.not-edible-mark img {
       filter: drop-shadow(0 0 0 2px #d9534f) drop-shadow(0 0 5px rgba(217,83,79,0.55));
     }
+    .floating-food.drink-mark img {
+      filter: drop-shadow(0 0 0 2px #3d8bcd) drop-shadow(0 0 6px rgba(61,139,205,0.65));
+    }
 
     .floating-food.being-eaten {
       transition: left 0.32s cubic-bezier(.5,.05,.5,.95),
@@ -923,7 +1011,7 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
-      min-width: 240px;
+      min-width: 260px;
       animation: popIn 0.16s ease-out;
       transform-origin: top center;
       touch-action: manipulation;
@@ -941,84 +1029,73 @@
       letter-spacing: 0.3px;
     }
 
-    .food-popup .choice-row {
-      display: flex;
-      gap: 8px;
-    }
+    .food-popup .choice-row { display: flex; gap: 6px; }
     .food-popup .choice-btn {
       flex: 1;
       border: 2.5px solid #e5cdb6;
       background: #fff;
       color: #8a6a4b;
-      border-radius: 14px;
-      padding: 10px 8px;
-      font-size: 0.78rem;
+      border-radius: 12px;
+      padding: 9px 4px;
+      font-size: 0.66rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 3px;
       position: relative;
       line-height: 1.1;
+      min-height: 46px;
     }
     .food-popup .choice-btn .tick {
       display: none;
       position: absolute;
       top: -10px;
       right: -8px;
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: #fff;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 900;
       box-shadow: 0 2px 6px rgba(0,0,0,0.25);
       border: 2px solid currentColor;
     }
-
-    .food-popup .choice-btn.edible-btn {
-      background: #f2f8ee;
-      border-color: #bfe0a8;
-      color: #3d6b2f;
-    }
+    .food-popup .choice-btn.edible-btn { background: #f2f8ee; border-color: #bfe0a8; color: #3d6b2f; }
     .food-popup .choice-btn.edible-btn:hover { background: #e6f3dc; }
-
-    .food-popup .choice-btn.not-edible-btn {
-      background: #fdeeee;
-      border-color: #eeb0b0;
-      color: #8b2e2e;
-    }
+    .food-popup .choice-btn.not-edible-btn { background: #fdeeee; border-color: #eeb0b0; color: #8b2e2e; }
     .food-popup .choice-btn.not-edible-btn:hover { background: #fbdada; }
+    .food-popup .choice-btn.drink-btn { background: #eef6fd; border-color: #aed3ee; color: #1f4a70; }
+    .food-popup .choice-btn.drink-btn:hover { background: #e0eef9; }
 
     .food-popup .choice-btn.edible-btn.active {
-      background: #cdeab7;
-      border-color: #4a9a2e;
-      color: #234d14;
+      background: #cdeab7; border-color: #4a9a2e; color: #234d14;
       box-shadow: 0 0 0 3px rgba(74, 154, 46, 0.35), 0 4px 10px rgba(74, 154, 46, 0.3);
       transform: scale(1.03);
     }
-    .food-popup .choice-btn.edible-btn.active .tick {
-      display: flex;
-      color: #4a9a2e;
-    }
+    .food-popup .choice-btn.edible-btn.active .tick { display: flex; color: #4a9a2e; }
     .food-popup .choice-btn.edible-btn.active .tick::before { content: '✓'; }
 
     .food-popup .choice-btn.not-edible-btn.active {
-      background: #f5bfbf;
-      border-color: #c0392b;
-      color: #5e1414;
+      background: #f5bfbf; border-color: #c0392b; color: #5e1414;
       box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.35), 0 4px 10px rgba(192, 57, 43, 0.3);
       transform: scale(1.03);
     }
-    .food-popup .choice-btn.not-edible-btn.active .tick {
-      display: flex;
-      color: #c0392b;
-    }
+    .food-popup .choice-btn.not-edible-btn.active .tick { display: flex; color: #c0392b; }
     .food-popup .choice-btn.not-edible-btn.active .tick::before { content: '✕'; }
+
+    .food-popup .choice-btn.drink-btn.active {
+      background: #b8dcf5; border-color: #2a6fa8; color: #123a5c;
+      box-shadow: 0 0 0 3px rgba(42, 111, 168, 0.35), 0 4px 10px rgba(42, 111, 168, 0.3);
+      transform: scale(1.03);
+    }
+    .food-popup .choice-btn.drink-btn.active .tick { display: flex; color: #2a6fa8; }
+    .food-popup .choice-btn.drink-btn.active .tick::before { content: '✓'; }
 
     .food-popup .status-strip {
       text-align: center;
@@ -1030,14 +1107,9 @@
       background: #f3ece2;
       color: #96785c;
     }
-    .food-popup .status-strip.is-edible {
-      background: #e2f1d6;
-      color: #3d6b2f;
-    }
-    .food-popup .status-strip.is-not-edible {
-      background: #f8dcdc;
-      color: #8b2e2e;
-    }
+    .food-popup .status-strip.is-edible { background: #e2f1d6; color: #3d6b2f; }
+    .food-popup .status-strip.is-not-edible { background: #f8dcdc; color: #8b2e2e; }
+    .food-popup .status-strip.is-drink { background: #dcebf7; color: #1f4a70; }
 
     .food-popup .popup-row { display: flex; gap: 8px; }
     .food-popup .popup-row button {
@@ -1058,17 +1130,9 @@
     }
     .food-popup .popup-row button:hover { transform: translateY(-1px); }
 
-    .food-popup button.duplicate-btn {
-      background: #e7effa;
-      border-color: #a3bde5;
-      color: #2c4a7a;
-    }
+    .food-popup button.duplicate-btn { background: #e7effa; border-color: #a3bde5; color: #2c4a7a; }
     .food-popup button.duplicate-btn:hover { background: #d6e3f7; }
-    .food-popup button.delete-btn {
-      background: #f3e3e3;
-      border-color: #d6a3a3;
-      color: #8b2e2e;
-    }
+    .food-popup button.delete-btn { background: #f3e3e3; border-color: #d6a3a3; color: #8b2e2e; }
     .food-popup button.delete-btn:hover { background: #ead1d1; }
 
     .food-popup .slider-row {
@@ -1269,27 +1333,16 @@
     };
 
     const BASE_HEIGHT = 560;
-    const BASE_WIDTH  = 38;
 
     /* ================================================================
        ANTI-ZOOM on iOS Safari
-       - viewport meta locks scale
-       - gesture events are prevented
-       - touch-action: manipulation on key containers
-       - prevent default on double-tap gestures
        ================================================================ */
     ['gesturestart', 'gesturechange', 'gestureend'].forEach(evt => {
       document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
     });
-
-    /* Block pinch-zoom from touchmove when 2+ touches */
     document.addEventListener('touchmove', (e) => {
       if (e.touches.length > 1) e.preventDefault();
     }, { passive: false });
-
-    /* Block double-tap-to-zoom on the whole document.
-       We track the time between two touches and preventDefault the second tap
-       if it's within 300ms and the target isn't an interactive control. */
     let lastTouchEnd = 0;
     document.addEventListener('touchend', (e) => {
       const now = Date.now();
@@ -1309,17 +1362,12 @@
       strands.forEach((s) => {
         const baseRotStr = getComputedStyle(s).getPropertyValue('--base-rot').trim() || '0deg';
         const baseRot = parseFloat(baseRotStr) || 0;
-
         const spread = 12 + Math.random() * 16;
-        const swayA = (baseRot - spread * (0.3 + Math.random() * 0.7)).toFixed(1) + 'deg';
         const swayB = (baseRot + spread * (0.3 + Math.random() * 0.7)).toFixed(1) + 'deg';
-
         const skewA = (Math.random() * 10 - 5).toFixed(1) + 'deg';
         const skewB = (Math.random() * 10 - 5).toFixed(1) + 'deg';
-
         const dur = (3.5 + Math.random() * 3.5).toFixed(2) + 's';
         const delay = (Math.random() * 4).toFixed(2) + 's';
-
         s.style.setProperty('--sway-rot', swayB);
         s.style.setProperty('--skew-a', skewA);
         s.style.setProperty('--skew-b', skewB);
@@ -1330,7 +1378,7 @@
     setupHairSway();
 
     /* ================================================================
-       TAP / DOUBLE-TAP HANDLING (iOS Safari friendly)
+       TAP / DOUBLE-TAP HANDLING
        ================================================================ */
     let lastTapTime = 0;
     let lastTapTarget = null;
@@ -1350,6 +1398,20 @@
           lastTapTarget = el;
         }
       });
+      el.addEventListener('touchend', (e) => {
+        if (el._draggedSinceDown) { el._draggedSinceDown = false; return; }
+        if (e.changedTouches && e.changedTouches.length !== 1) return;
+        const now = Date.now();
+        if (lastTapTarget === el && (now - lastTapTime) < DOUBLE_TAP_MS) {
+          lastTapTime = 0;
+          lastTapTarget = null;
+          e.preventDefault();
+          cb(e);
+        } else {
+          lastTapTime = now;
+          lastTapTarget = el;
+        }
+      }, { passive: false });
     }
 
     /* ================================================================
@@ -1391,26 +1453,15 @@
       eggyPosEl.textContent = ex + ', ' + ey;
       tablePosEl.textContent = tx + ', ' + ty;
     }
-    function showReadout() {
-      updateReadout();
-      posReadout.classList.add('visible');
-      posReadout.setAttribute('aria-hidden', 'false');
-    }
-    function hideReadout() {
-      posReadout.classList.remove('visible');
-      posReadout.setAttribute('aria-hidden', 'true');
-    }
-    function toggleReadout() {
-      if (posReadout.classList.contains('visible')) hideReadout();
-      else showReadout();
-    }
+    function showReadout() { updateReadout(); posReadout.classList.add('visible'); posReadout.setAttribute('aria-hidden', 'false'); }
+    function hideReadout() { posReadout.classList.remove('visible'); posReadout.setAttribute('aria-hidden', 'true'); }
+    function toggleReadout() { if (posReadout.classList.contains('visible')) hideReadout(); else showReadout(); }
 
     function loadSavedSettings() {
       const s = localStorage.getItem(LS_KEYS.style);
       if (s) tableStyleSelect.value = s;
       const sc = parseInt(localStorage.getItem(LS_KEYS.scale), 10);
       if (!isNaN(sc)) tableScaleSlider.value = Math.max(60, Math.min(160, sc));
-      /* width can now go up to 100% */
       const w = parseInt(localStorage.getItem(LS_KEYS.width), 10);
       if (!isNaN(w)) tableWidthSlider.value = Math.max(20, Math.min(100, w));
       const t = parseInt(localStorage.getItem(LS_KEYS.tilt), 10);
@@ -1579,11 +1630,14 @@
     });
 
     /* ================================================================
-       EXPLOSION
+       EXPLOSION — iPad fix: build every fragment with explicit pixel
+       dimensions and freeze its sway animation before appending, so
+       iPad Safari renders hair pieces as actual flying fragments.
        ================================================================ */
     function explodeEggy() {
       if (eggyEl.classList.contains('exploding')) return;
-      eggyEl.classList.remove('chewing', 'swallowing', 'mouth-open');
+      eggyEl.classList.remove('chewing', 'swallowing', 'mouth-open', 'sipping', 'burping');
+      cancelPendingBurp();
 
       const stageRect = stage.getBoundingClientRect();
       const eggyRect = eggyEl.getBoundingClientRect();
@@ -1622,7 +1676,8 @@
       const partSelectors = [
         '.eye.left-eye', '.eye.right-eye', '.unibrow', '.nose', '.mouth',
         '.ugly-ear.left-ear', '.ugly-ear.right-ear', '.pimple', '.scar',
-        '.blush.left', '.blush.right', '.hair-strand'
+        '.blush.left', '.blush.right',
+        '.hair-strand'
       ];
 
       const sourceParts = [];
@@ -1635,28 +1690,46 @@
         const fragment = node.cloneNode(true);
         fragment.classList.remove('pimple', 'scar');
         fragment.classList.add('eggy-part');
+
+        /* Force explicit px geometry so iPad Safari doesn't miscompute
+           percentages relative to the new explode layer. */
         fragment.style.position = 'absolute';
         fragment.style.left = (r.left - stageRect.left) + 'px';
         fragment.style.top  = (r.top  - stageRect.top)  + 'px';
         fragment.style.width  = r.width  + 'px';
         fragment.style.height = r.height + 'px';
         fragment.style.margin = '0';
+        fragment.style.padding = '0';
         fragment.style.transform = 'none';
         fragment.style.pointerEvents = 'none';
         fragment.style.zIndex = '200';
+        /* Freeze current rotation for hair fragments: read the computed
+           transform of the original node so the clone keeps its current
+           angle at launch (otherwise iPad renders it at 0° base-rot). */
+        const computedTransform = getComputedStyle(node).transform;
+        if (computedTransform && computedTransform !== 'none') {
+          fragment.style.transform = computedTransform;
+        }
+        /* Kill sway animation on the clone */
         fragment.style.animation = 'none';
+        fragment.style.removeProperty('--sway-dur');
+        fragment.style.removeProperty('--sway-rot');
+        fragment.style.removeProperty('--base-rot');
+        fragment.style.removeProperty('--skew-a');
+        fragment.style.removeProperty('--skew-b');
+        fragment.style.animationDelay = '0s';
 
         const baseAngle = Math.atan2(r.top + r.height/2 - (centerY + stageRect.top),
                                      r.left + r.width/2 - (centerX + stageRect.left));
-        const randSpread = (Math.random() - 0.5) * Math.PI * 1.4;
+        const randSpread = (Math.random() - 0.5) * Math.PI * 1.6;
         const angle = baseAngle + randSpread;
-        const dist = 220 + Math.random() * 500;
+        const dist = 260 + Math.random() * 520;
 
         const px = Math.cos(angle) * dist;
         const py = Math.sin(angle) * dist;
         const prot = (Math.random() * 1440 - 720).toFixed(0) + 'deg';
-        const pscale = (0.3 + Math.random() * 0.6).toFixed(2);
-        const pdur = (0.9 + Math.random() * 0.8).toFixed(2) + 's';
+        const pscale = (0.25 + Math.random() * 0.55).toFixed(2);
+        const pdur = (1.0 + Math.random() * 0.9).toFixed(2) + 's';
 
         fragment.style.setProperty('--px', px.toFixed(1) + 'px');
         fragment.style.setProperty('--py', py.toFixed(1) + 'px');
@@ -1664,7 +1737,7 @@
         fragment.style.setProperty('--pscale', pscale);
         fragment.style.setProperty('--pdur', pdur);
 
-        if (Math.abs(py) < 60) fragment.style.setProperty('--py', (py + 120).toFixed(1) + 'px');
+        if (Math.abs(py) < 60) fragment.style.setProperty('--py', (py + 140).toFixed(1) + 'px');
 
         layer.appendChild(fragment);
       });
@@ -1707,6 +1780,97 @@
     }
 
     /* ================================================================
+       SIP + BURP STATE (0.5s delay after unhover before burping)
+       ================================================================ */
+    let eggySipping = false;
+    let sipFoodEl = null;
+    let burpTimer = null;         /* pending burp timeout id */
+    const BURP_DELAY_MS = 500;    /* 0.5s wait after unhover before burping */
+
+    function cancelPendingBurp() {
+      if (burpTimer) {
+        clearTimeout(burpTimer);
+        burpTimer = null;
+      }
+    }
+
+    function startSipping(foodEl) {
+      if (eggyEl.classList.contains('exploding')) return;
+      if (eggyEl.classList.contains('burping')) return;
+      if (eggyBusy) return;
+
+      /* If a burp was pending, cancel it — user is back to sipping. */
+      cancelPendingBurp();
+
+      if (eggySipping) return;  /* already sipping */
+      eggySipping = true;
+      sipFoodEl = foodEl;
+      eggyEl.classList.remove('mouth-open');
+      eggyEl.classList.add('sipping');
+      /* Food stays exactly where the user has it — no move, no resize. */
+    }
+
+    function scheduleStopSippingAndBurp() {
+      if (!eggySipping) return;
+      if (burpTimer) return; /* already scheduled */
+
+      /* Immediately stop the sipping animation so the mouth goes neutral
+         while we wait 0.5s before the burp. */
+      eggyEl.classList.remove('sipping');
+
+      burpTimer = setTimeout(() => {
+        burpTimer = null;
+        if (!eggySipping) return;
+        eggySipping = false;
+        sipFoodEl = null;
+        burpEggy();
+      }, BURP_DELAY_MS);
+    }
+
+    function cancelSipStop() {
+      /* If the user hovers back into the zone before the 0.5s elapsed,
+         we cancel the pending burp and resume sipping. */
+      cancelPendingBurp();
+    }
+
+    function burpEggy() {
+      if (eggyEl.classList.contains('burping')) return;
+      eggyEl.classList.remove('chewing', 'swallowing', 'sipping', 'mouth-open');
+      eggyEl.classList.add('burping');
+
+      const stageRect = stage.getBoundingClientRect();
+      const mouthRect = eggyEl.querySelector('.mouth').getBoundingClientRect();
+      const mouthX = mouthRect.left + mouthRect.width / 2 - stageRect.left;
+      const mouthY = mouthRect.top  + mouthRect.height / 2 - stageRect.top;
+
+      const cloud = document.createElement('div');
+      cloud.className = 'burp-cloud';
+      cloud.style.left = mouthX + 'px';
+      cloud.style.top  = mouthY + 'px';
+      const size = 120;
+      cloud.style.width = size + 'px';
+      cloud.style.height = size + 'px';
+      cloud.style.setProperty('--bx', (Math.random() * 80 - 40).toFixed(1) + 'px');
+
+      const puff = document.createElement('div');
+      puff.className = 'puff';
+      cloud.appendChild(puff);
+
+      const word = document.createElement('div');
+      word.className = 'word';
+      word.textContent = 'BURP!';
+      word.style.fontSize = '24px';
+      cloud.appendChild(word);
+
+      stage.appendChild(cloud);
+      setTimeout(() => { if (cloud.parentNode) cloud.parentNode.removeChild(cloud); }, 1400);
+
+      setTimeout(() => {
+        eggyEl.classList.remove('burping');
+      }, 700);
+    }
+
+    /* ================================================================
        FOOD + POPUP + FEEDING
        ================================================================ */
     let uidCounter = 0;
@@ -1746,20 +1910,27 @@
       popup.className = 'food-popup';
       popup.innerHTML = `
         <button class="popup-close" title="close">✕</button>
-        <div class="popup-title">Is this food edible?</div>
+        <div class="popup-title">What kind of food is this?</div>
 
         <div class="choice-row">
           <button class="choice-btn edible-btn ${currentChoice === 'edible' ? 'active' : ''}">
-            <span class="tick"></span>✅ Edible
+            <span class="tick"></span>✅
+            <span>Edible</span>
           </button>
           <button class="choice-btn not-edible-btn ${currentChoice === 'not-edible' ? 'active' : ''}">
-            <span class="tick"></span>⛔ Not edible
+            <span class="tick"></span>⛔
+            <span>Not edible</span>
+          </button>
+          <button class="choice-btn drink-btn ${currentChoice === 'drink' ? 'active' : ''}">
+            <span class="tick"></span>🥤
+            <span>Drink</span>
           </button>
         </div>
 
-        <div class="status-strip ${currentChoice === 'edible' ? 'is-edible' : ''}${currentChoice === 'not-edible' ? 'is-not-edible' : ''}">
+        <div class="status-strip ${currentChoice === 'edible' ? 'is-edible' : ''}${currentChoice === 'not-edible' ? 'is-not-edible' : ''}${currentChoice === 'drink' ? 'is-drink' : ''}">
           ${currentChoice === 'edible' ? '✔ Currently marked: EDIBLE'
             : currentChoice === 'not-edible' ? '✖ Currently marked: NOT EDIBLE'
+            : currentChoice === 'drink' ? '🥤 Currently marked: DRINK'
             : 'No label set yet'}
         </div>
 
@@ -1779,8 +1950,8 @@
         </div>
       `;
 
-      let left = foodRect.left - stageRect.left + foodRect.width / 2 - 130;
-      let top  = foodRect.top  - stageRect.top  - 280;
+      let left = foodRect.left - stageRect.left + foodRect.width / 2 - 140;
+      let top  = foodRect.top  - stageRect.top  - 290;
       if (top < 8) top = foodRect.bottom - stageRect.top + 12;
       if (left < 8) left = 8;
       popup.style.left = left + 'px';
@@ -1791,6 +1962,7 @@
 
       const edibleBtn    = popup.querySelector('.edible-btn');
       const notEdibleBtn = popup.querySelector('.not-edible-btn');
+      const drinkBtn     = popup.querySelector('.drink-btn');
       const closeBtn     = popup.querySelector('.popup-close');
       const dupBtn       = popup.querySelector('.duplicate-btn');
       const delBtn       = popup.querySelector('.delete-btn');
@@ -1806,8 +1978,10 @@
         document.querySelectorAll('.floating-food').forEach(t => {
           if (t.dataset.image === dataUrl) {
             t.dataset.edible = choice;
-            t.classList.remove('edible-mark', 'not-edible-mark');
-            t.classList.add(choice === 'edible' ? 'edible-mark' : 'not-edible-mark');
+            t.classList.remove('edible-mark', 'not-edible-mark', 'drink-mark');
+            if (choice === 'edible') t.classList.add('edible-mark');
+            else if (choice === 'not-edible') t.classList.add('not-edible-mark');
+            else if (choice === 'drink') t.classList.add('drink-mark');
           }
         });
       }
@@ -1815,7 +1989,8 @@
       function reflectChoice(choice) {
         edibleBtn.classList.remove('active');
         notEdibleBtn.classList.remove('active');
-        statusStrip.classList.remove('is-edible', 'is-not-edible');
+        drinkBtn.classList.remove('active');
+        statusStrip.classList.remove('is-edible', 'is-not-edible', 'is-drink');
         if (choice === 'edible') {
           edibleBtn.classList.add('active');
           statusStrip.classList.add('is-edible');
@@ -1824,19 +1999,18 @@
           notEdibleBtn.classList.add('active');
           statusStrip.classList.add('is-not-edible');
           statusStrip.textContent = '✖ Currently marked: NOT EDIBLE';
+        } else if (choice === 'drink') {
+          drinkBtn.classList.add('active');
+          statusStrip.classList.add('is-drink');
+          statusStrip.textContent = '🥤 Currently marked: DRINK';
         } else {
           statusStrip.textContent = 'No label set yet';
         }
       }
 
-      edibleBtn.addEventListener('click', () => {
-        markImage('edible');
-        reflectChoice('edible');
-      });
-      notEdibleBtn.addEventListener('click', () => {
-        markImage('not-edible');
-        reflectChoice('not-edible');
-      });
+      edibleBtn.addEventListener('click', () => { markImage('edible'); reflectChoice('edible'); });
+      notEdibleBtn.addEventListener('click', () => { markImage('not-edible'); reflectChoice('not-edible'); });
+      drinkBtn.addEventListener('click', () => { markImage('drink'); reflectChoice('drink'); });
       closeBtn.addEventListener('click', closePopup);
 
       sizeSlider.addEventListener('input', (e) => {
@@ -1868,6 +2042,7 @@
 
         if (targetFood.classList.contains('edible-mark')) newTile.classList.add('edible-mark');
         if (targetFood.classList.contains('not-edible-mark')) newTile.classList.add('not-edible-mark');
+        if (targetFood.classList.contains('drink-mark')) newTile.classList.add('drink-mark');
         if (targetFood.dataset.edible) newTile.dataset.edible = targetFood.dataset.edible;
 
         closePopup();
@@ -1882,10 +2057,9 @@
     }
 
     /* ================================================================
-       FEEDING
+       FEEDING / MOUTH ZONE
        ================================================================ */
     let eggyBusy = false;
-    const MOUTH_HOVER_RADIUS = 95;
 
     function getMouthCenterStage() {
       const stageRect = stage.getBoundingClientRect();
@@ -1905,26 +2079,64 @@
       };
     }
 
-    function isFoodNearMouth(foodEl) {
-      if (eggyBusy) return false;
-      if (!document.body.contains(foodEl)) return false;
-      if (eggyEl.classList.contains('exploding')) return false;
+    function distanceToMouth(foodEl) {
       const m = getMouthCenterStage();
       const f = getFoodCenterStage(foodEl);
-      const dx = f.x - m.x;
-      const dy = f.y - m.y;
+      return Math.hypot(f.x - m.x, f.y - m.y);
+    }
+
+    function mouthRadius() {
       const eggyW = eggyEl.getBoundingClientRect().width;
-      const radius = Math.max(60, eggyW * 0.28);
-      return Math.sqrt(dx*dx + dy*dy) <= radius;
+      return Math.max(60, eggyW * 0.28);
+    }
+
+    function isFoodNearMouth(foodEl) {
+      if (!document.body.contains(foodEl)) return false;
+      if (eggyEl.classList.contains('exploding')) return false;
+      return distanceToMouth(foodEl) <= mouthRadius();
+    }
+
+    /* Hysteresis: enter at <= radius, leave at > radius * 1.15 */
+    function isFoodSippingInRange(foodEl) {
+      if (!document.body.contains(foodEl)) return false;
+      return distanceToMouth(foodEl) <= mouthRadius() * 1.15;
     }
 
     let hoveredFood = null;
+    let draggingFood = null;
 
     function updateMouthOpen() {
       if (eggyBusy) return;
       if (eggyEl.classList.contains('exploding')) return;
-      if (hoveredFood && isFoodNearMouth(hoveredFood)) {
-        eggyEl.classList.add('mouth-open');
+      if (eggyEl.classList.contains('burping')) return;
+
+      /* --- SIP STATE --- */
+      if (eggySipping) {
+        const stillInRange = sipFoodEl && document.body.contains(sipFoodEl) && isFoodSippingInRange(sipFoodEl);
+        if (stillInRange) {
+          /* User hovers back in before the 0.5s burp delay finishes →
+             cancel the pending burp and continue sipping. */
+          cancelSipStop();
+          if (!eggyEl.classList.contains('sipping')) {
+            eggyEl.classList.add('sipping');
+          }
+        } else {
+          /* Out of range → schedule the burp (with 0.5s delay).
+             The mouth stops sipping immediately, but the burp only
+             fires after BURP_DELAY_MS. */
+          scheduleStopSippingAndBurp();
+        }
+        return;
+      }
+
+      const activeFood = hoveredFood || draggingFood;
+      if (activeFood && isFoodNearMouth(activeFood)) {
+        if (activeFood.dataset.edible === 'drink') {
+          /* Drink: enter sip state (cancels any pending burp). */
+          startSipping(activeFood);
+        } else {
+          eggyEl.classList.add('mouth-open');
+        }
       } else {
         eggyEl.classList.remove('mouth-open');
       }
@@ -1934,6 +2146,13 @@
       if (eggyBusy) return;
       if (!document.body.contains(foodEl)) return;
       if (eggyEl.classList.contains('exploding')) return;
+
+      const kind = foodEl.dataset.edible || 'edible';
+
+      if (kind === 'drink') {
+        startSipping(foodEl);
+        return;
+      }
 
       eggyBusy = true;
       hoveredFood = null;
@@ -1959,7 +2178,7 @@
       foodEl.style.transform = 'rotate(' + currentRot + ') scale(0.15)';
 
       const chewMs = 1000 + Math.random() * 2000;
-      const isNotEdible = foodEl.dataset.edible === 'not-edible';
+      const isNotEdible = kind === 'not-edible';
 
       setTimeout(() => {
         foodEl.classList.add('gone');
@@ -1985,7 +2204,6 @@
       }, 340);
     }
 
-    /* ----- make a food element ----- */
     function makeFoodElement(name, dataUrl, explicitX, explicitY) {
       const tile = document.createElement('div');
       tile.className = 'floating-food';
@@ -2024,21 +2242,81 @@
         tile.style.top  = explicitY + 'px';
       }
 
-      makeDraggable(tile, {
-        onDragMove: (x, y) => {
-          hoveredFood = tile;
-          updateMouthOpen();
-        },
-        onDragEnd: (el, moved) => {
-          if (isFoodNearMouth(el)) {
-            feedFoodToEggy(el);
-          } else {
-            eggyEl.classList.remove('mouth-open');
-          }
-          hoveredFood = null;
-          if (moved) el._draggedSinceDown = true;
-        }
+      /* --- DRAG --- */
+      let isDragging = false;
+      let offsetX = 0;
+      let offsetY = 0;
+      let movedDuringDrag = false;
+      let downPosX = 0;
+      let downPosY = 0;
+
+      tile.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        if (e.target.closest('input, select, button, .food-popup')) return;
+
+        const rect = tile.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+        downPosX = e.clientX;
+        downPosY = e.clientY;
+        isDragging = true;
+        movedDuringDrag = false;
+        tile._draggedSinceDown = false;
+        tile.style.zIndex = 9999;
+
+        draggingFood = tile;
+
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
       });
+
+      function onMove(e) {
+        if (!isDragging) return;
+        if (Math.abs(e.clientX - downPosX) > 3 || Math.abs(e.clientY - downPosY) > 3) {
+          movedDuringDrag = true;
+          tile._draggedSinceDown = true;
+        }
+        const stageRect = stage.getBoundingClientRect();
+        const x = e.clientX - offsetX - stageRect.left;
+        const y = e.clientY - offsetY - stageRect.top;
+        tile.style.left = x + 'px';
+        tile.style.top  = y + 'px';
+
+        hoveredFood = tile;
+        updateMouthOpen();
+        updateReadout();
+      }
+
+      function onUp() {
+        if (isDragging) {
+          isDragging = false;
+          const kind = tile.dataset.edible || 'edible';
+
+          if (kind === 'drink') {
+            if (isFoodNearMouth(tile)) {
+              startSipping(tile);
+            } else if (eggySipping && sipFoodEl === tile) {
+              /* Out of range on release → schedule burp (0.5s). */
+              scheduleStopSippingAndBurp();
+            }
+          } else {
+            if (isFoodNearMouth(tile)) {
+              feedFoodToEggy(tile);
+            } else {
+              eggyEl.classList.remove('mouth-open');
+            }
+          }
+
+          draggingFood = null;
+          hoveredFood = null;
+        }
+        tile.style.zIndex = '';
+        updateReadout();
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+      }
 
       addDoubleTap(tile, (e) => {
         e.stopPropagation();
